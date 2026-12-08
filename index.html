@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alvin Chen's Projects</title>
+  <meta name="description" content="Research, apps and video demos by Alvin Chen.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* Palette taken from aiemissions.github.io */
+    :root {
+      --page: #dddddd;
+      --header: #b4dbe1;
+      --teal: rgb(0, 105, 132);
+      --teal-dark: rgb(0, 68, 84);
+      --card: #ffffff;
+      --text: #1d2b30;
+      --muted: #55656b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font-family: "Roboto", Arial, sans-serif;
+    }
+    a { color: inherit; }
+
+    /* ---------- Header row: photo + name ---------- */
+    header {
+      background: var(--header);
+      padding: 22px 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.12);
+    }
+    .header-row {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .avatar {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+      flex-shrink: 0;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4.5vw, 3rem);
+      font-weight: 900;
+      color: var(--teal-dark);
+      letter-spacing: -.01em;
+      border-bottom: 4px solid var(--teal-dark);
+      padding-bottom: 4px;
+    }
+
+    /* ---------- Sections ---------- */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 8px 16px 48px;
+    }
+    section {
+      background: var(--card);
+      border-radius: 12px;
+      margin: 28px 0;
+      padding: 24px 24px 28px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.08);
+    }
+    section h2 {
+      margin: 0 0 20px;
+      color: var(--teal-dark);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    section h2::before {
+      content: "";
+      width: 8px; height: 1.1em;
+      border-radius: 4px;
+      background: var(--teal);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px)  { .grid { grid-template-columns: 1fr; } }
+
+    /* ---------- Project cards ---------- */
+    .card {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      background: #f4f8f9;
+      border: 1px solid #d3e3e6;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 68, 84, .25);
+      outline: none;
+    }
+    .thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #cfe6ea;
+      overflow: hidden;
+    }
+    .thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      top: 8px; left: 8px;
+      background: rgba(0,0,0,.72);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 20px;
+    }
+    .play {
+      position: absolute;
+      right: 10px; bottom: 10px;
+    }
+    .play span {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: rgba(0,0,0,.6);
+      border: 3px solid #fff;
+      display: grid; place-items: center;
+      transition: background .15s;
+    }
+    .play span::after {
+      content: "";
+      border-left: 16px solid #fff;
+      border-top: 10px solid transparent;
+      border-bottom: 10px solid transparent;
+      margin-left: 4px;
+    }
+    .card:hover .play span { background: var(--teal); }
+    .card-body { padding: 12px 14px 16px; }
+    .card-body h3 {
+      margin: 0 0 4px;
+      font-size: 1.1rem;
+      color: var(--teal-dark);
+    }
+    .card-body p {
+      margin: 0;
+      font-size: .9rem;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* Placeholder covers (swap for a real image when ready) */
+    .cover {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 14px;
+      text-align: center;
+      color: #fff;
+    }
+    .cover b { font-size: 1.15rem; line-height: 1.15; }
+    .c-coyote, .c-garden, .c-book { padding-bottom: 34px; }
+    .cover small { font-size: .8rem; opacity: .9; letter-spacing: .04em; text-transform: uppercase; }
+    .cover svg { width: 40px; height: 40px; }
+    .paper {
+      background: #fff;
+      color: var(--text);
+      border: 10px solid #e9f2f4;
+      padding-top: 30px;
+    }
+    .paper .rule { width: 60%; height: 3px; background: var(--teal); border-radius: 2px; }
+    .paper b { font-size: .9rem; color: var(--teal-dark); }
+    .paper small { color: var(--muted); }
+    .thumb img.logo-fit { object-fit: contain; background: #fff; padding: 6%; }
+    /* Venue covers for the papers */
+    .venue { gap: 4px; }
+    .venue .wordmark {
+      font-weight: 900;
+      font-size: 2.6rem;
+      letter-spacing: .06em;
+      line-height: 1;
+    }
+    .venue .wordmark.small { font-size: 1.35rem; letter-spacing: .02em; }
+    .venue .venue-sub { font-weight: 700; font-size: 1.1rem; letter-spacing: .3em; }
+    .venue .rule { width: 50%; height: 2px; background: rgba(255,255,255,.7); margin: 6px 0 4px; }
+    .venue small { text-transform: none; letter-spacing: 0; font-size: .82rem; }
+    .venue svg { width: 44px; height: 44px; }
+    .v-ieee { background: linear-gradient(135deg, #00629b, #00405f); }
+    .v-ip   { background: linear-gradient(135deg, #1b2a6b, #3a5bbf); }
+    .c-coyote { background: linear-gradient(135deg, #8a5a2b, #d49a4a); }
+    .c-garden { background: linear-gradient(135deg, #2f7d3a, #8cc63f); }
+    .c-book   { background: linear-gradient(135deg, #5b3a8c, #c0569a); }
+
+    /* GitHub card */
+    .github {
+      max-width: 420px;
+    }
+    .gh-cover {
+      background: #24292f;
+      color: #fff;
+      flex-direction: row;
+      gap: 16px;
+    }
+    .gh-cover svg { width: 64px; height: 64px; fill: #fff; }
+    .gh-cover div { text-align: left; }
+    .gh-cover b { font-size: 1.4rem; display: block; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: .85rem;
+      padding: 0 16px 32px;
+    }
+
+    @media (max-width: 520px) {
+      .avatar { width: 72px; height: 72px; }
+      .header-row { gap: 14px; }
+      section { padding: 18px 16px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-row">
+      <img class="avatar" src="assets/profile.jpg" alt="Alvin Chen">
+      <h1>Alvin Chen's projects</h1>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= Research and Publications ================= -->
+    <section id="research">
+      <h2>Research and Publications</h2>
+      <div class="grid">
+
+        <a class="card" href="https://aiemissions.github.io/" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="assets/aiemissions.jpg" alt="AI Emissions Research website">
+          </div>
+          <div class="card-body">
+            <h3>AI Emissions</h3>
+            <p>The energy and carbon impact of AI image generation, with a carbon calculator.</p>
+          </div>
+        </a>
+
+        <a class="card" href="https://ieeexplore.ieee.org/document/11536522" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img class="logo-fit" src="assets/ieee_cai.png" alt="2027 IEEE Conference on Artificial Intelligence (CAI)">
+          </div>
+          <div class="card-body">
+            <h3>AI Emissions Paper</h3>
+            <p>Published at the 2027 IEEE Conference on Artificial Intelligence (CAI).</p>
+          </div>
+        </a>
+
+        <a class="card" href="https://ojs.zefr.org/index.php/intplanet/article/view/34/31" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="assets/intelligence_planet.jpg" alt="Intelligence Planet Journal of Mathematics and Its Applications cover">
+          </div>
+          <div class="card-body">
+            <h3>Air Pollution &amp; EJ</h3>
+            <p>Published in the Intelligence Planet Journal of Mathematics and Its Applications.</p>
+          </div>
+        </a>
+
+        <a class="card" href="assets/roboep.mp4" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="assets/roboep.jpg" alt="RoboEP AI tracking of a catheter in an X-ray video">
+            <div class="play"><span></span></div>
+          </div>
+          <div class="card-body">
+            <h3>RoboEP</h3>
+            <p>A catheter robot with AI catheter tracking and action recognition for EP procedures.</p>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ================= Apps and Video Demos ================= -->
+    <section id="apps">
+      <h2>Apps and Video Demos</h2>
+      <div class="grid">
+        <a class="card" href="https://www.youtube.com/watch?v=qUMVcUxJ-n0" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="assets/airguard.jpg" alt="AirGuard app and sensor">
+            <div class="play"><span></span></div>
+          </div>
+          <div class="card-body">
+            <h3>AirGuard</h3>
+            <p>A smart home air-quality app with a custom PM2.5 and CO₂ sensor.</p>
+          </div>
+        </a>
+        <a class="card" href="https://www.youtube.com/watch?v=fYWkfr98IoM" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="https://img.youtube.com/vi/fYWkfr98IoM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/fYWkfr98IoM/hqdefault.jpg'" alt="Coyote Alert video">
+            <div class="play"><span></span></div>
+          </div>
+          <div class="card-body">
+            <h3>Coyote Alert</h3>
+            <p>Video demo.</p>
+          </div>
+        </a>
+        <a class="card" href="https://www.youtube.com/watch?v=JDxqxzvL0Gg" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="https://img.youtube.com/vi/JDxqxzvL0Gg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/JDxqxzvL0Gg/hqdefault.jpg'" alt="Smart Garden video">
+            <div class="play"><span></span></div>
+          </div>
+          <div class="card-body">
+            <h3>Smart Garden</h3>
+            <p>Video demo.</p>
+          </div>
+        </a>
+        <a class="card" href="https://www.youtube.com/watch?v=aJAAh1Refi4" target="_blank" rel="noopener">
+          <div class="thumb">
+            <img src="https://img.youtube.com/vi/aJAAh1Refi4/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/aJAAh1Refi4/hqdefault.jpg'" alt="Bookworm video">
+            <div class="play"><span></span></div>
+          </div>
+          <div class="card-body">
+            <h3>Bookworm</h3>
+            <p>Video demo.</p>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ================= GitHub Repository ================= -->
+    <section id="github">
+      <h2>GitHub Repository</h2>
+      <a class="card github" href="https://github.com/Red256" target="_blank" rel="noopener">
+        <div class="thumb">
+          <div class="cover gh-cover">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <div><b>Red256</b><small>github.com/Red256</small></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <h3>All my code on GitHub</h3>
+          <p>Source code for my research and apps.</p>
+        </div>
+      </a>
+    </section>
+
+  </main>
+
+  <footer>© Alvin Chen</footer>
+
+</body>
+</html>
